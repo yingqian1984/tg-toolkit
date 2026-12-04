@@ -1,0 +1,142 @@
+﻿TG Toolkit v1.3  ——  解压即用
+==========================================================
+
+这个包里有两个工具，共用同一个 Telegram 内核 tdl v0.20.4。
+
+  tdl\      图形下载器。批量下载，支持「只给首尾 ID」的区间写法。
+  tgstat\   标签统计器。给「频道 + 标签」，数出该标签下有多少文件。
+
+两者是上下游关系：
+  tagstat 导出 t.me 链接  ->  粘进 GUI 链接框  ->  批量下载
+
+
+一、先登录（只做一次，必读）
+----------------------------------------------------------
+登录会话存在当前电脑的用户主目录 .tdl\data 里，不随这个文件夹走。
+没登录时 tdl 不会报错，只会静默卡住。
+
+  ★ 登录命令必须带 --proxy。不带就是直连 Telegram 数据中心，
+    国内连不上，表现是卡住不动 / 导入失败 / 二维码不刷新，且不报错。
+
+  实测可用的命令（本机 Clash Verge 混合端口 7890）：
+         在 Windows Terminal 里执行（旧版 cmd 渲染不出二维码）
+
+         .\tdl\tdl.exe login -T qr --ntp ntp.aliyun.com --proxy http://127.0.0.1:7890
+
+  手机 Telegram -> 设置 -> 设备 -> 扫终端里的二维码。
+  二维码 30 秒过期，过期就重跑。
+
+  另外两种方式（同样必须带 --proxy 和 --ntp）：
+         先完全退出 Telegram Desktop（托盘右键 Quit），然后
+         .\tdl\tdl.exe login -T desktop -d "D:\Telegram Desktop" --ntp ntp.aliyun.com --proxy http://127.0.0.1:7890
+         出现 "Choose a user id:" 时用上下键选账号，按回车确认
+
+         .\tdl\tdl.exe login -T code --ntp ntp.aliyun.com --proxy http://127.0.0.1:7890
+         输入 +86 手机号，收 Telegram 内验证码
+
+  怎么确认真的登上了（别靠"没报错"判断）：
+         .\tdl\tdl.exe chat ls --proxy http://127.0.0.1:7890
+         能列出会话列表 = 成功；报 not authorized = 没成
+
+  同一时间只能有一个 tdl 进程，GUI 开着再跑命令会报
+  "Current database is used by another process"，卡死进程用
+  taskkill /PID <pid> /F 清掉。
+
+
+二、下载
+----------------------------------------------------------
+  1) 启动界面（两种方式，选一个）
+
+     [A] 双击 tdl\tdl_gui.bat
+         隐藏窗口启动，正常使用用这个。
+
+     [B] 打开 PowerShell，粘这一条（会保留控制台，出错能看见）
+         powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Tools\tg-toolkit\tdl\tdl_gui.ps1"
+
+         什么时候用 B：双击没反应、窗口一闪而过、界面起了但
+         点了没动作 —— 报错会直接打在控制台里，不会丢。
+
+  2) 把 t.me 链接粘到「链接」框，一行一个
+  3) 点「开始下载」
+
+首次点开始后 5-10 秒进度条仍为 0 是正常的（正在连接 Telegram）。
+
+区间写法：手里只有首尾两个 ID 时，写一行就够
+  https://t.me/example_channel/4639?comment=488484-488509
+  点开始后自动展开成 26 条；起止写反也能自动纠正。
+  超过 25 条会自动分批，一批跑完自动接下一批。
+
+?comment= 不要删。带它才定位到讨论组里的那条评论，删了就变成下载主帖。
+
+
+三、统计
+----------------------------------------------------------
+  在包根目录（有 README.md 那层）：
+      tgstat\tagstat.bat example_channel MyTag
+
+  已经在 tgstat 目录里就不要再写 tgstat\ 前缀：
+      .\tagstat.bat example_channel MyTag
+
+  ★ PowerShell 不会从当前目录找命令，必须带 .\ 前缀。
+    漏了会报「无法加载模块 'tgstat'」或「不是 cmdlet 的名称」。
+    cmd.exe 里则不需要这个前缀。
+
+  加 --list     看每条命中帖的明细（ID/文件数/角色/时间）
+  加 --links=文件.txt   导出链接清单，可直接粘进 GUI 下载
+  加 --all-tags 列出频道里最常见的 20 个标签，用来确认标签写法
+
+第一次跑要把整个频道元数据拉一遍，4500 条约 40 秒。
+
+
+四、两处要改成自己的
+----------------------------------------------------------
+  代理       默认 http://127.0.0.1:7890，但端口变了不用管：
+             程序启动时如果发现这个端口没在听，会自动探测（读 mihomo 的
+             mixed-port / Verge 配置 / 扫常见端口，并对 t.me 做真实 CONNECT
+             校验），探到就自己换掉，界面上会提示一行。
+             要固定就手填；没有代理就清空。
+             单独用探测：tdl\proxy_detect.ps1  （-Json / -Test "http://127.0.0.1:7890"）
+  保存目录   默认在解压位置的 ..\downloads\tdl，可自行选择
+             批量下载请务必确认目录不是游戏存档之类的业务目录
+
+
+五、Clash 节点测速
+----------------------------------------------------------
+  点「测速」-> 列出各节点延迟，最快排第一 -> 想切就点「用最快」。
+  不需要在 Clash Verge 里开「外部控制」，程序会自动走 mihomo 命名管道。
+  测速那 3-5 秒界面会卡住，属正常。
+  切完会用你的代理真实访问一次 t.me 并把结果写进日志。
+
+
+六、常见问题速查
+----------------------------------------------------------
+  双击没反应 / 一闪而过     脚本抛异常但启动器是隐藏窗口。改用控制台跑：
+                            powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Tools\tg-toolkit\tdl\tdl_gui.ps1"
+                            启动界面但点了没动作 / 进度一直 0 也一样，先把这条跑一遍看报错
+  一直 0%                   等 10 秒；再查代理端口；再确认链接能在浏览器打开
+  卡住 0 B/s（单条）        被限流。停止 -> 测速用最快 -> 重新开始（已下的会自动跳过）
+  卡住 0 B/s（全部）        节点不通，换节点
+  几百条下得慢              单条约 4 秒，156 条约 10 分钟，耐心等
+  中文乱码                  改 .ps1 时编码被存成无 BOM，见 README.md 第 7 节
+
+
+七、文档
+----------------------------------------------------------
+  README.md                 总使用文档（两个工具都在里面）
+  HANDOFF.md                ★ AI 交接文档：接手开发先看这个
+  tdl\README_tdl_gui.md     下载器完整说明：界面逐项解释、故障排查
+  tdl\HANDOFF_tdl_gui.md    下载器技术交接：代码地图、设计决策、踩坑记录
+  tgstat\README.md          统计器用法
+  tgstat\HANDOFF_tagstat.md 统计器技术交接
+
+
+八、运行环境
+----------------------------------------------------------
+  Windows 10/11 + 系统自带 PowerShell 5.1
+  统计器另需 Node.js 16.7 以上
+  不需要 Python，不需要 .NET 运行时，不需要 npm install
+
+  注意：从 GitHub 下载的包里不含 tdl\tdl.exe（48 MB，不好入库）。
+        自行到 https://github.com/iyear/tdl/releases 取 v0.20.4 的
+        Windows 64-bit 版，把 tdl.exe 放进 tdl\ 目录，
+        再用 tdl\tdl_checksums.txt 核对哈希。

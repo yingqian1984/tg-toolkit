@@ -1,0 +1,22 @@
+# 换行是硬约束，不是风格问题：
+#   .ps1 / .bat 被 PowerShell 与 cmd 解析，必须是 CRLF；
+#   .ps1 还必须带 UTF-8 BOM，否则中文全乱码（BOM 属于内容字节，git 不会动）
+# 文档与 JS 用 LF。
+* text=auto
+
+# 仓库元文件固定 LF，避免在 autocrlf=true 的机器上被转成 CRLF 后到处冒 diff
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+LICENSE        text eol=lf
+
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+
+# 二进制不参与换行转换与 diff
+*.exe   binary
+*.png   binary

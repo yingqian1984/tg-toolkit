@@ -1,0 +1,28 @@
+# ---- 第三方内核（48 MB），仓库不收录，按 README 自行下载 ----
+tdl/tdl.exe
+
+# ---- 本地运行时配置：含本机代理端口 / 保存目录 / 代理组名，各人不同 ----
+tdl/tdl_gui.json
+
+# ---- 改文件时的临时备份 ----
+*.bak
+*.orig
+*.tmp
+*.rej
+
+# ---- 下载产物 / 测试目录 ----
+downloads/
+_probe/
+probe/
+
+# ---- 导出与调试中间文件（tagstat --keep 会生成） ----
+*.export.json
+links*.txt
+
+# ---- 编辑器与系统 ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
