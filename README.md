@@ -380,12 +380,18 @@ https://t.me/example_channel/4639?comment=488484-488509
 tg-toolkit-v1.3/
 ├── START_HERE.txt            30 秒上手（纯文本）
 ├── README.md                 本文档
-├── HANDOFF.md                ★ AI 交接文档（给下一个开发者/AI 看的）
+├── AI_HANDOFF.md             ★ 一页纸交接单（环境 / 红线 / 验收清单 / 坑速查）
+├── AI_HANDOFF.template.md    交接单模板，换新项目照着填
+├── HANDOFF.md                深度交接文档（架构 / 代码地图 / 约定 / 路线图）
+├── LICENSE                   本仓库 MIT + tdl 第三方声明
+├── .gitignore                tdl.exe / tdl_gui.json / *.bak / downloads 不入库
+├── .gitattributes            换行约束（ps1 与 bat 必须 CRLF）
 ├── tdl/
-│   ├── tdl_gui.bat           双击入口
-│   ├── tdl_gui.ps1           GUI 主程序（905 行）★ 主要改这个
-│   ├── tdl_gui.json          配置（首次运行自动生成）
-│   ├── tdl.exe               下载内核 49 MB，v0.20.4，不能删
+│   ├── tdl_gui.bat           双击入口（隐藏窗口）
+│   ├── tdl_gui.ps1           GUI 主程序（1231 行）★ 主要改这个
+│   ├── proxy_detect.ps1      代理端口自动探测（可当命令，也可被 GUI 当库引入）
+│   ├── tdl_gui.json          配置（首次运行自动生成，不入库）
+│   ├── tdl.exe               下载内核 48.9 MB，v0.20.4，**不入库**，自行下载
 │   ├── tdl.bat               命令行版备用入口（GUI 不调用它）
 │   ├── README_tdl_gui.md     GUI 完整使用说明
 │   ├── HANDOFF_tdl_gui.md    GUI 技术交接（代码地图 / 坑 / 路线）
@@ -393,7 +399,7 @@ tg-toolkit-v1.3/
 │   └── README.md / README_zh.md   tdl 上游说明
 └── tgstat/
     ├── tagstat.bat           启动器（纯 ASCII，勿加中文）
-    ├── tagstat.js            主程序（296 行，无第三方依赖）
+    ├── tagstat.js            主程序（330 行，无第三方依赖）
     ├── README.md             使用说明
     └── HANDOFF_tagstat.md    技术交接
 ```
@@ -442,4 +448,5 @@ $c = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
 | 第一次用，想赶紧下东西 | `START_HERE.txt` → 本文件第 1、3 节 |
 | 想知道某个按钮/参数什么意思 | `tdl\README_tdl_gui.md` |
 | 想知道怎么统计某个标签 | 本文件第 4 节 + `tgstat\README.md` |
-| 想继续开发新功能（人或 AI） | **`HANDOFF.md`** → `tdl\HANDOFF_tdl_gui.md` / `tgstat\HANDOFF_tagstat.md` |
+| **把一个 AI 拉进来接手开发** | **`AI_HANDOFF.md`**（一页纸：环境、红线、验收清单、坑速查） |
+| 想继续开发新功能（人或 AI） | `HANDOFF.md` → `tdl\HANDOFF_tdl_gui.md` / `tgstat\HANDOFF_tagstat.md` |
