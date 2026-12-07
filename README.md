@@ -380,9 +380,8 @@ https://t.me/example_channel/4639?comment=488484-488509
 tg-toolkit-v1.3/
 ├── START_HERE.txt            30 秒上手（纯文本）
 ├── README.md                 本文档
-├── AI_HANDOFF.md             ★ 一页纸交接单（环境 / 红线 / 验收清单 / 坑速查）
-├── AI_HANDOFF.template.md    交接单模板，换新项目照着填
 ├── HANDOFF.md                深度交接文档（架构 / 代码地图 / 约定 / 路线图）
+├── AI_GITHUB_PUBLISH.md      把新项目提交到 GitHub 的 AI 速查（本机 SSH 已配好）
 ├── LICENSE                   本仓库 MIT + tdl 第三方声明
 ├── .gitignore                tdl.exe / tdl_gui.json / *.bak / downloads 不入库
 ├── .gitattributes            换行约束（ps1 与 bat 必须 CRLF）
@@ -448,5 +447,5 @@ $c = [System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)
 | 第一次用，想赶紧下东西 | `START_HERE.txt` → 本文件第 1、3 节 |
 | 想知道某个按钮/参数什么意思 | `tdl\README_tdl_gui.md` |
 | 想知道怎么统计某个标签 | 本文件第 4 节 + `tgstat\README.md` |
-| **把一个 AI 拉进来接手开发** | **`AI_HANDOFF.md`**（一页纸：环境、红线、验收清单、坑速查） |
 | 想继续开发新功能（人或 AI） | `HANDOFF.md` → `tdl\HANDOFF_tdl_gui.md` / `tgstat\HANDOFF_tagstat.md` |
+| 想把别的项目推到 GitHub | `AI_GITHUB_PUBLISH.md` |
